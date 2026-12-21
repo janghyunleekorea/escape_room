@@ -1,0 +1,95 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: clamp(12px, 3vw, 32px);
+	line-height: 1.5;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+
+summary,
+button {
+	cursor: pointer;
+}
+
+button {
+	max-width: 100%;
+	padding: 4px 10px;
+}
+
+textarea {
+	max-width: 100%;
+	resize: vertical;
+}
+
+[popover] {
+	max-width: min(32rem, 92vw);
+	max-height: 90vh;
+	max-height: 90dvh;
+	padding: clamp(12px, 4vw, 24px);
+	overflow: auto;
+}
+
+[popover] h2 {
+	margin-top: 0;
+}
+
+form label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+form label input {
+	flex: 1;
+	min-width: 0;
+}
+
+@media (max-width: 600px) {
+	summary {
+		padding: 10px 0;
+	}
+
+	button,
+	input {
+		min-height: 44px;
+	}
+
+	input,
+	textarea {
+		font-size: 16px;
+	}
+
+	.room {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.room > p,
+	.room > hr,
+	.room > textarea {
+		grid-column: 1 / -1;
+		width: 100%;
+	}
+
+	.room > p {
+		margin: 8px 0;
+	}
+
+	.room > button {
+		grid-column: span 2;
+		padding: 6px 4px;
+	}
+
+	.room > hr ~ button {
+		grid-column: span 3;
+	}
+
+	textarea {
+		margin-bottom: 12px;
+		padding: 8px;
+	}
+}

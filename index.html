@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>잠긴 도서관</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<p>두 개의 방을 순서대로 풀어 보세요. 암호를 맞히면 다음 방이 열립니다.</p>
+	<p>방 제목을 누르면 해당 방만 펼쳐집니다. 문을 통과하면 페이지가 다시 열리므로 메모는 따로 적어 두세요.</p>
+
+	<details name="rooms" open>
+		<summary>1. 사서의 서재</summary>
+
+		<section class="room" id="room1">
+			<p>문이 잠겼다. 두 개의 방을 지나야 도서관을 빠져나갈 수 있다.</p>
+
+			<button popovertarget="clue1">첫 번째 서랍</button>
+
+			<section id="clue1" popover>
+				<h2>첫 번째 서랍</h2>
+				<p>빨간 책: 7 / 파란 책: 3 / 초록 책: 5</p>
+				<button popovertarget="clue1" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="clue2">두 번째 서랍</button>
+
+			<section id="clue2" popover>
+				<h2>두 번째 서랍</h2>
+				<p>첫째 수 = 빨강 - 파랑 / 둘째 수 = 파랑 + 초록 / 셋째 수 = 빨강 - 초록</p>
+				<button popovertarget="clue2" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="clue3">책상 밑 봉투</button>
+
+			<section id="clue3" popover>
+				<h2>책상 밑 봉투</h2>
+				<p>“계산한 세 수를 순서대로 붙여라. 더하지 말고, 나란히.”</p>
+				<button popovertarget="clue3" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<hr>
+
+			<button popovertarget="clue4">힌트 보기</button>
+
+			<section id="clue4" popover>
+				<h2>힌트 보기</h2>
+				<p>첫째 수는 7 - 3입니다. 나머지 두 수도 계산해서 세 자리로 붙이세요.</p>
+				<button popovertarget="clue4" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="r1-door">문 열기</button>
+
+			<section id="r1-door" popover>
+				<h2>문 열기</h2>
+
+				<form action="#room2">
+					<input type="hidden" name="room" value="2">
+
+					<p id="r1-rule">숫자 세 자리를 입력하세요.</p>
+
+					<label>
+						암호
+						<input
+							pattern="482"
+							required
+							inputmode="numeric"
+							aria-describedby="r1-rule"
+							title="암호가 맞지 않습니다. 단서를 다시 확인하세요."
+						>
+					</label>
+
+					<p>
+						<button>잠금 해제</button>
+						<button type="reset">지우기</button>
+					</p>
+				</form>
+
+				<button popovertarget="r1-door" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<p><label for="r1-memo">메모지</label></p>
+			<textarea id="r1-memo" rows="6" cols="30" placeholder="단서와 추리를 적어 보세요"></textarea>
+		</section>
+	</details>
+
+	<details name="rooms">
+		<summary>2. 암호 기록실</summary>
+
+		<section class="room" id="room2">
+			<p>첫 문이 열렸다. 기록실의 서랍에는 이상한 글자가 남아 있다.</p>
+
+			<button popovertarget="clue5">철제 서랍</button>
+
+			<section id="clue5" popover>
+				<h2>철제 서랍</h2>
+				<p>암호문: TUBS</p>
+				<button popovertarget="clue5" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="clue6">낡은 수첩</button>
+
+			<section id="clue6" popover>
+				<h2>낡은 수첩</h2>
+				<p>“기록자는 모든 알파벳을 한 칸 뒤의 글자로 바꿔 썼다.” / 예: 원문 CAT → 암호문 DBU</p>
+				<button popovertarget="clue6" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="clue7">사전 펼치기</button>
+
+			<section id="clue7" popover>
+				<h2>사전 펼치기</h2>
+				<p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+				<button popovertarget="clue7" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<hr>
+
+			<button popovertarget="clue8">힌트 보기</button>
+
+			<section id="clue8" popover>
+				<h2>힌트 보기</h2>
+				<p>암호문을 풀 때는 한 칸 앞으로 되돌립니다. T는 S, U는 T가 됩니다.</p>
+				<button popovertarget="clue8" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<button popovertarget="r2-door">문 열기</button>
+
+			<section id="r2-door" popover>
+				<h2>문 열기</h2>
+
+				<form action="#room3">
+					<input type="hidden" name="room" value="3">
+
+					<p id="r2-rule">해독한 영어 네 글자를 입력하세요. 대소문자는 상관없습니다.</p>
+
+					<label>
+						암호
+						<input
+							pattern="[Ss][Tt][Aa][Rr]"
+							required
+							aria-describedby="r2-rule"
+							title="암호가 맞지 않습니다. 단서를 다시 확인하세요."
+						>
+					</label>
+
+					<p>
+						<button>잠금 해제</button>
+						<button type="reset">지우기</button>
+					</p>
+				</form>
+
+				<button popovertarget="r2-door" popovertargetaction="hide">닫기</button>
+			</section>
+
+			<p><label for="r2-memo">메모지</label></p>
+			<textarea id="r2-memo" rows="6" cols="30" placeholder="단서와 추리를 적어 보세요"></textarea>
+		</section>
+	</details>
+
+	<details name="rooms">
+		<summary>탈출 성공</summary>
+
+		<section id="room3">
+			<p>마지막 잠금장치가 풀렸다. 도서관 밖은 고요하다.</p>
+		</section>
+	</details>
+
+	<p><a href="?room=1#room1">처음부터 다시 시작</a></p>
+</body>
+</html>
